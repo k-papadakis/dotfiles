@@ -4,7 +4,7 @@
 
 vim.opt.winbar = "%=%m %f"
 
-vim.g.lazyvim_python_lsp = "basedpyright"
+vim.g.lazyvim_python_lsp = "ty"
 vim.g.ai_cmp = false
 vim.g.snacks_animate = false
 
