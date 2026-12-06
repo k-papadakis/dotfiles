@@ -32,5 +32,9 @@ return {
       opts.servers[name] = opts.servers[name] or {}
       opts.servers[name].enabled = name == selected
     end
+
+    opts.servers.pyrefly.settings = {
+      python = { pyrefly = { typeCheckingMode = "strict" } },
+    }
   end,
 }
