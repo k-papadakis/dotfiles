@@ -8,7 +8,6 @@ tap "coursier/formulas", trusted: {formula: "coursier"}
 tap "databricks/tap", trusted: {formula: "databricks"}
 
 brew "ast-grep"
-brew "basedpyright"
 brew "bash"
 brew "bashdb"
 brew "bat", postinstall: "${HOMEBREW_PREFIX}/bin/bat cache --build"
@@ -186,9 +185,11 @@ patch_bundle.call(:Uv, %i[package_outdated? package_manager_executable! tool_pyt
 end
 
 uv "atl-cli"
+uv "basedpyright"
 uv "dagster-dg-cli"
 uv "markitdown[all]"
 uv "pyhocon"
+uv "pyrefly"
 uv "sqlfluff"
 uv "terminaltexteffects"
 uv "ty"
