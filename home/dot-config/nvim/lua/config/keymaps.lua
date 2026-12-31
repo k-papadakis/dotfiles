@@ -17,6 +17,15 @@ map({ "n", "x" }, "<Up>", function()
   return vim.v.count > 0 and "m'" .. vim.v.count .. "k" or "gk"
 end, { desc = "Down", expr = true, silent = true })
 
+-- LazyVim's <C-l> (window nav) shadows the 0.13 default that clears multicursors,
+-- so clear them on normal-mode <Esc> instead (insert-mode <Esc> must keep them)
+map("n", "<esc>", function()
+  vim.cmd("noh")
+  LazyVim.cmp.actions.snippet_stop()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+  return "<esc>"
+end, { expr = true, desc = "Escape, Clear hlsearch and Multicursors" })
+
 -- Escape terminal mode with 'jk'
 map("t", "jk", function()
   vim.cmd("stopinsert")
@@ -53,7 +62,7 @@ for _, mapping in ipairs(layout_mappings) do
   local en_key = string.format("<C-%s>", en)
   local modes = (en == "i") and { "n", "x", "s", "c" } or { "n", "i", "x", "s", "c" }
   vim.keymap.set(modes, gr_key, en_key, {
-    noremap = true,
+    remap = true,
     silent = true,
     desc = string.format("Greek Ctrl-%s fix", en),
   })
